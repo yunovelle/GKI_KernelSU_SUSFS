@@ -32,12 +32,12 @@ on:
           - 6.6.x-android15
           - 6.12.x-android16
           - 6.18.x-android17
-        default: All
+        default: 6.6.x-android15
       os_patch_level:
         description: "Patch date (YYYY-MM), kernel sublevel, lts, or All (no filter)"
         required: true
         type: string
-        default: All
+        default: lts
       page_size:
         description: "ARM64 page size. 16k requires explicitly selecting Kernel Version 6.1.x-android14, 6.6.x-android15, 6.12.x-android16 or 6.18.x-android17 (All is rejected)"
         type: choice
@@ -81,7 +81,7 @@ on:
       use_nomount:
         description: "NoMount"
         type: boolean
-        default: false
+        default: true
       use_bbg:
         description: "Baseband Guard"
         type: boolean

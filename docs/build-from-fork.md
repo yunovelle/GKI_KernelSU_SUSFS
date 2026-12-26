@@ -53,7 +53,7 @@ The **OS patch level** field accepts one of the following:
 The matrix files under [`.github/config/`](../.github/config/) are the source of truth for available dates and sublevels. To guarantee one matrix row, select a unique patch date or `lts`; if you use a numeric sublevel, check the config first to confirm it occurs only once.
 
 > [!WARNING]
-> Do not leave **Kernel Version**, **OS patch level**, and **Root Flavor** set to `All` for a first test. Those defaults fan out across every exposed family, every matching matrix row, and all three root implementations, potentially creating hundreds of kernel jobs.
+> The form defaults to `6.6.x-android15`, `lts` and all three root implementations. Setting **Kernel Version** and **OS patch level** to `All` fans out across every exposed family and matching matrix row, potentially creating hundreds of kernel jobs.
 
 ## 3. Run One Build in the GitHub UI
 
