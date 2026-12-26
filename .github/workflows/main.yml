@@ -200,6 +200,7 @@ jobs:
           # NoMount, kernelsu/bakasu roots, and SUSFS; KernelSU-Next stays latest.
           COMMIT_MODE="${{ inputs.commit_mode || 'verified' }}"
           echo "commit_mode=${COMMIT_MODE}"
+          USE_SUSFS="${{ inputs.use_susfs }}"
 
           retry() {
             local n=0
@@ -315,7 +316,7 @@ jobs:
           # KernelSU-Next (next) always builds at latest.
           # With SUSFS off, every root tracks latest instead of pins:
           # SukiSU-Ultra follows main (builtin only matters for SUSFS builds).
-          if [ "${{ inputs.use_susfs }}" = "true" ]; then
+          if [ "$USE_SUSFS" = "true" ]; then
             KERNELSU_COMMIT="$(pick "$PIN_KERNELSU" https://github.com/tiann/KernelSU.git refs/heads/main)"
             BAKASU_COMMIT="$(pick "$PIN_BAKASU" https://github.com/Baka-SU/BakaSU.git refs/heads/main)"
             SUKISU_ULTRA_COMMIT="$(pick "$PIN_SUKISU_ULTRA" https://github.com/SukiSU-Ultra/SukiSU-Ultra.git refs/heads/builtin)"
@@ -337,7 +338,7 @@ jobs:
           # (it can only ever run with SUSFS off — enforced below).
           KOWSU_COMMIT="$(resolve_sha https://github.com/KOWX712/KernelSU.git refs/heads/master)"
           emit kowsu_commit "$KOWSU_COMMIT"
-          if [ "$SCHED_SUSFS" = "true" ]; then
+          if [ "$USE_SUSFS" = "true" ]; then
             NEXT_COMMIT="$(resolve_sha https://github.com/pershoot/KernelSU-Next.git refs/heads/dev-susfs)"
           else
             NEXT_COMMIT="$(resolve_sha https://github.com/KernelSU-Next/KernelSU-Next.git refs/heads/dev)"
@@ -349,7 +350,7 @@ jobs:
           # fork-only SHA with no manager CI behind it, and pairing a manager
           # from a different commit is what let a kernel reporting 33405 sit
           # next to a manager reporting 33442.
-          if [ "$SCHED_SUSFS" = "true" ]; then
+          if [ "$USE_SUSFS" = "true" ]; then
             # Compare within the fork first: pershoot mirrors upstream dev, and
             # the path needs no owner:branch colon. Across-repo compare is the
             # fallback. curl with an explicit token on purpose -- `gh` is not
