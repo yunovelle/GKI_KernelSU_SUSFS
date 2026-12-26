@@ -60,7 +60,7 @@ on:
         options:
           - latest
           - verified
-        default: verified
+        default: latest
       root_flavor:
         description: "Root Flavor"
         type: choice
@@ -198,7 +198,7 @@ jobs:
           # Commit resolution mode. 'latest' (default) resolves branch tips at
           # run time via git ls-remote. 'verified' uses the audited pins below for
           # NoMount, kernelsu/bakasu roots, and SUSFS; KernelSU-Next stays latest.
-          COMMIT_MODE="${{ inputs.commit_mode || 'verified' }}"
+          COMMIT_MODE="${{ inputs.commit_mode || 'latest' }}"
           echo "commit_mode=${COMMIT_MODE}"
           USE_SUSFS="${{ inputs.use_susfs }}"
 

@@ -160,8 +160,8 @@ gh run watch \
 
 ### Commit mode
 
-- `verified` is the recommended normal mode. It uses verified commits for components that the workflow pins.
-- `latest` resolves supported components from their current branch tips when the run starts.
+- `verified` is the recommended mode for reproducible builds. It uses verified commits for components that the workflow pins.
+- `latest` is the default. It resolves supported components from their current branch tips when the run starts.
 - `update` builds latest component tips and can edit, commit, and push verified pins back to the selected branch. Use it only when deliberately maintaining those pins. In the current workflow, the promotion job is skipped when **Kernel Version** selects only one family; it is intended for the all-family maintenance path, not the single-kernel path in this guide.
 
 Even `verified` is not a complete lockfile: the Android kernel branch, KernelSU-Next, some patch/helper repositories, managers, and other components can still be fetched from moving upstream tips. Keep the workflow run URL and the matching `BuildInfo` artifact for provenance.
