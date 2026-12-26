@@ -312,12 +312,14 @@ jobs:
           # the three core root flavors plus each pinned commit; SukiSU-Ultra,
           # KowSU, and No Root are opt-in only and never part of 'All'.
           #
-          # kernelsu, bakasu, and sukisu-ultra pin in verified mode;
-          # KernelSU-Next (next) always builds at latest.
+          # bakasu and sukisu-ultra pin in verified mode, kernelsu pins in
+          # both; KernelSU-Next (next) always builds at latest.
           # With SUSFS off, every root tracks latest instead of pins:
           # SukiSU-Ultra follows main (builtin only matters for SUSFS builds).
           if [ "$USE_SUSFS" = "true" ]; then
-            KERNELSU_COMMIT="$(pick "$PIN_KERNELSU" https://github.com/tiann/KernelSU.git refs/heads/main)"
+            # pinned in latest mode too, the SUSFS KSU patch trails tiann main.
+            # unpin once susfs4ksu catches up with 28e7f5ed (selinux_hide.c)
+            KERNELSU_COMMIT="$PIN_KERNELSU"
             BAKASU_COMMIT="$(pick "$PIN_BAKASU" https://github.com/Baka-SU/BakaSU.git refs/heads/main)"
             SUKISU_ULTRA_COMMIT="$(pick "$PIN_SUKISU_ULTRA" https://github.com/SukiSU-Ultra/SukiSU-Ultra.git refs/heads/builtin)"
             FINASU_COMMIT="$(pick "$PIN_FINASU" https://github.com/LyraVoid/FinaSU.git refs/heads/master)"
